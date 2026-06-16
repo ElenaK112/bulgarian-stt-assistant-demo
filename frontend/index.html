@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Bulgarian STT Assistant Demo</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 760px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.5;
+      background: #f7f7f7;
+      color: #222;
+    }
+
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      margin-top: 0;
+    }
+
+    button {
+      padding: 12px 18px;
+      margin-right: 8px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    #startBtn {
+      background: #222;
+      color: white;
+    }
+
+    #stopBtn {
+      background: #ddd;
+      color: #222;
+    }
+
+    #stopBtn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .status {
+      margin-top: 16px;
+      font-weight: bold;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 140px;
+      margin-top: 12px;
+      padding: 12px;
+      font-size: 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      resize: vertical;
+    }
+
+    .hint {
+      font-size: 14px;
+      color: #666;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Bulgarian Speech-to-Text Demo</h1>
+
+    <p>
+      Натисни <strong>Start Recording</strong>, кажи кратко изречение на български,
+      после натисни <strong>Stop Recording</strong>. Аудиото ще се изпрати към backend-а.
+    </p>
+
+    <button id="startBtn">Start Recording</button>
+    <button id="stopBtn" disabled>Stop Recording</button>
+
+    <div class="status" id="status">Status: idle</div>
+
+    <h3>Transcript:</h3>
+    <textarea id="transcript" placeholder="Тук ще се появи разпознатият текст..."></textarea>
+
+    <p class="hint">
+      Backend endpoint: <code>http://localhost:5000/stt</code>
+    </p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
